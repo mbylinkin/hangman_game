@@ -11,7 +11,7 @@ repos:
       - id: name-tests-test
         args: [--pytest-test-first]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.5
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: [--fix]
@@ -62,12 +62,12 @@ repos:
       # staged changes only; CI scans the whole git history (ci.yml, job "secrets")
       - id: betterleaks
   - repo: https://github.com/jdx/jactionlint
-    rev: v2.6.0
+    rev: v2.7.0
     hooks:
       # GitHub Actions workflows and dependabot.yml
       - id: jactionlint-shellcheck  # bundles shellcheck for the run: scripts
   - repo: https://github.com/agent-sh/agnix
-    rev: v0.61.0
+    rev: v0.62.0
     hooks:
       # CLAUDE.md / AGENTS.md; --strict: warnings fail too (they exit 0 otherwise)
       - id: agnix
@@ -78,7 +78,7 @@ repos:
       - id: typos
         args: []  # report only; the hook's default --write-changes would edit files silently
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.4
+    rev: v0.3.8
     hooks:
       - id: rumdl-check  # config in .rumdl.toml
         exclude: ^AGENTS\.md$  # symlink to CLAUDE.md, a plain file when core.symlinks=false
