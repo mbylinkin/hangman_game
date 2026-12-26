@@ -11,13 +11,13 @@ repos:
       - id: name-tests-test
         args: [--pytest-test-first]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.5
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
         # same versions as in uv.lock, so mypy checks the tests against the pytest that runs them;
@@ -57,33 +57,33 @@ repos:
         pass_filenames: false
         files: ^(.*\.py|pyproject\.toml)$
   - repo: https://github.com/betterleaks/betterleaks
-    rev: v1.10.1
+    rev: v2.0.3
     hooks:
       # staged changes only; CI scans the whole git history (ci.yml, job "secrets")
       - id: betterleaks
   - repo: https://github.com/jdx/jactionlint
-    rev: v2.6.0
+    rev: v3.1.0
     hooks:
       # GitHub Actions workflows and dependabot.yml
       - id: jactionlint-shellcheck  # bundles shellcheck for the run: scripts
   - repo: https://github.com/agent-sh/agnix
-    rev: v0.61.0
+    rev: v0.66.2
     hooks:
       # CLAUDE.md / AGENTS.md; --strict: warnings fail too (they exit 0 otherwise)
       - id: agnix
         args: [--strict]
   - repo: https://github.com/crate-ci/typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
         args: []  # report only; the hook's default --write-changes would edit files silently
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.4
+    rev: v0.4.2
     hooks:
       - id: rumdl-check  # config in .rumdl.toml
         exclude: ^AGENTS\.md$  # symlink to CLAUDE.md, a plain file when core.symlinks=false
   - repo: https://github.com/google/osv-scanner
-    rev: v2.7.1
+    rev: v2.8.0
     hooks:
       # known vulnerabilities in uv.lock; needs the network, so it is not a commit hook:
       # run by `make audit` and by CI (job "vulnerabilities", also weekly)
